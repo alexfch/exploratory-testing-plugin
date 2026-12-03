@@ -9,6 +9,8 @@ Runs a full exploratory testing engagement — from collecting context through s
 
 ---
 
+**Under OpenAI Codex**, first read `references/codex.md` of the `shared-context` skill (`../shared-context/references/codex.md` from this skill's folder) and follow it.
+
 **Path check, before anything else.** Claude Code fills in this skill's paths with real absolute paths when it loads the skill. If you can still read the words CLAUDE_PROJECT_DIR, CLAUDE_PLUGIN_ROOT or CLAUDE_SKILL_DIR inside a path or command anywhere in this skill (other than in this paragraph), the filling-in did not happen. Stop. Do not run any command and do not guess a path. Tell the user: "The plugin's paths were not resolved, so I can't continue safely. Please reload the plugin or start a new session."
 
 ## State values (state.json)

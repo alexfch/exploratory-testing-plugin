@@ -1,0 +1,15 @@
+{
+  "name": "exploratory-testing",
+  "version": "0.1.0",
+  "description": "Tests applications following exploratory testing approach",
+  "author": {
+    "name": "Oleksandr Bolzhelarskyi"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.codex.json",
+  "interface": {
+    "displayName": "Exploratory Testing",
+    "shortDescription": "Tests applications following exploratory testing approach",
+    "developerName": "Oleksandr Bolzhelarskyi"
+  }
+}

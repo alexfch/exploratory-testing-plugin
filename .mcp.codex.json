@@ -1,0 +1,61 @@
+{
+  "mcpServers": {
+    "appium-mcp": {
+      "env": {
+        "NO_UI": "true"
+      },
+      "command": "node",
+      "args": [
+        "scripts/secret_proxy.js",
+        "--allow-tools",
+        "appium_set_value",
+        "--output-filters",
+        "appium_screenshot:appium-screenshot,appium_get_page_source:appium-page-source",
+        "--",
+        "npx",
+        "-y",
+        "appium-mcp@1.97.1"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "ANDROID_HOME",
+        "ANDROID_SDK_ROOT",
+        "JAVA_HOME",
+        "DEVELOPER_DIR"
+      ],
+      "startup_timeout_sec": 120,
+      "tool_timeout_sec": 600
+    },
+    "playwright": {
+      "command": "node",
+      "args": [
+        "scripts/secret_proxy.js",
+        "--allow-tools",
+        "browser_type,browser_fill_form",
+        "--",
+        "npx",
+        "-y",
+        "@playwright/mcp@0.0.83"
+      ],
+      "cwd": ".",
+      "startup_timeout_sec": 120,
+      "tool_timeout_sec": 600
+    },
+    "xcodebuild": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "xcodebuildmcp@2.6.2",
+        "mcp"
+      ],
+      "env_vars": [
+        "ANDROID_HOME",
+        "ANDROID_SDK_ROOT",
+        "JAVA_HOME",
+        "DEVELOPER_DIR"
+      ],
+      "startup_timeout_sec": 120,
+      "tool_timeout_sec": 600
+    }
+  }
+}

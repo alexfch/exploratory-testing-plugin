@@ -7,6 +7,8 @@ description: Create or update the exploratory testing plugin's configuration for
 
 Interview the user, write the project's config file, and do not finish until the config validates and every secret it references is set.
 
+**Under OpenAI Codex**, first read `references/codex.md` of the `shared-context` skill (`../shared-context/references/codex.md` from this skill's folder) and follow it.
+
 **Path check, before anything else.** Claude Code fills in this skill's paths with real absolute paths when it loads the skill. If you can still read the words CLAUDE_PROJECT_DIR, CLAUDE_PLUGIN_ROOT or CLAUDE_SKILL_DIR inside a path or command anywhere in this skill (other than in this paragraph), the filling-in did not happen. Stop. Do not run any command and do not guess a path. Tell the user: "The plugin's paths were not resolved, so I can't continue safely. Please reload the plugin or start a new session."
 
 - Config file: `${CLAUDE_PROJECT_DIR}/exploratory-testing/config.yaml`
@@ -157,7 +159,7 @@ If any of these scripts cannot start (for example "command not found", or a miss
 2. Tell the user, in their own words: open `~/exploratory-testing/secrets.env` in an editor, type each value right after its `=` sign with no quotes, and save. List each NAME with the account or API it belongs to (run `check_secret.py check <config>` to get the list). Remind them not to paste values into the chat.
 3. Wait until the user says they are done, then run `check_secret.py check <config>`.
 4. Repeat from step 2 until it exits 0. Warnings (quotes around a value, stray spaces, duplicates, a malformed line, file readable by others) name the secret or line, never the value; relay them and have the user fix the file.
-5. Suggest that they add a rule in their Claude Code permission settings denying reads of the `~/exploratory-testing` folder, so Claude cannot open the secrets file.
+5. Suggest that they add a rule in their agent's permission settings (Claude Code or Codex) denying reads of the `~/exploratory-testing` folder, so Claude cannot open the secrets file.
 
 ## Step 9: Finish
 

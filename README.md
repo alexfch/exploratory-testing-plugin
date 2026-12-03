@@ -1,6 +1,6 @@
 # exploratory-testing
 
-A Claude Code plugin that runs a full, multi-agent **exploratory testing engagement** on a web, mobile or API-backed product: it learns the product, plans test charters, executes them hands-on, and logs bugs, all as plain files you can read and review.
+A Claude Code and OpenAI Codex plugin that runs a full, multi-agent **exploratory testing engagement** on a web, mobile or API-backed product: it learns the product, plans test charters, executes them hands-on, and logs bugs, all as plain files you can read and review.
 
 > **Status: v0.1.0, work in progress.** The reporting phase (the `reporter` agent, the `reporter-toolkit` skill and Phase 4 of the orchestrator) is still marked "TO DO". Context collection, charter planning and session execution are implemented.
 
@@ -28,7 +28,7 @@ Architecture diagram of the exploratory-testing plugin: the orchestrator skill d
 
 ## Requirements
 
-- Claude Code with plugin support.
+- Claude Code or OpenAI Codex, with plugin support.
 - Python 3 with `pyyaml` and `jsonschema` (`pip install pyyaml jsonschema`). Used by the preflight and config checks.
 - Node.js 18+ and `npx`. Used to start the bundled MCP servers and the secret proxy.
 - Something runnable to test: a web URL, an API, a simulator/emulator/device, or a repo the app can be built from.
@@ -55,6 +55,29 @@ If Claude Code is already running, reload plugins instead of restarting. The plu
 | `playwright` | `@playwright/mcp@0.0.83` | Web testing |
 | `appium-mcp` | `appium-mcp@1.97.1` | Android / iOS device testing |
 | `xcodebuild` | `xcodebuildmcp@2.6.2` | Building and running iOS apps in the simulator |
+
+### OpenAI Codex
+
+Register the cloned folder as a marketplace and install the plugin, then start a new Codex session in the project you want to test:
+
+```bash
+codex plugin marketplace add /path/to/exploratory-testing-plugin
+```
+
+```bash
+codex plugin add exploratory-testing@exploratory-testing-local
+```
+
+Ask for "exploratory testing setup" first, then for an engagement, as in the quick start below.
+
+How it differs from Claude Code (details in [codex.md](skills/shared-context/references/codex.md)):
+
+- Codex plugins cannot ship agents, so each agent is a generic subagent told to follow the matching file in `agents/`.
+- Per-agent model choice, tool lists and turn limits are not applied. Subagents use your session's model.
+- The Codex sandbox does not by itself stop reads of `~/exploratory-testing/secrets.env`. Block it in your Codex permission settings if you can.
+- The preflight and the tests need network access, so expect approval prompts.
+- MCP servers start in the installed plugin folder, so files they save under relative names land there.
+- Codex uses [.mcp.codex.json](.mcp.codex.json). Keep its server versions in step with `.mcp.json`.
 
 ## Quick start
 

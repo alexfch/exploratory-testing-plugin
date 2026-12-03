@@ -1,0 +1,14 @@
+{
+  "name": "exploratory-testing-local",
+  "description": "Local marketplace for the exploratory-testing plugin",
+  "owner": {
+    "name": "Oleksandr Bolzhelarskyi"
+  },
+  "plugins": [
+    {
+      "name": "exploratory-testing",
+      "source": "./",
+      "description": "Tests applications following exploratory testing approach"
+    }
+  ]
+}
