@@ -29,7 +29,7 @@ Architecture diagram of the exploratory-testing plugin: the orchestrator skill d
 ## Requirements
 
 - Claude Code or OpenAI Codex, with plugin support.
-- Python 3 with `pyyaml` and `jsonschema` (`pip install pyyaml jsonschema`). Used by the preflight and config checks.
+- Python 3 with `pyyaml` and `jsonschema` (`python3 -m pip install pyyaml jsonschema`). Used by the preflight and config checks. Setup checks for them first and prints the command for your Python.
 - Node.js 18+ and `npx`. Used to start the bundled MCP servers and the secret proxy.
 - Something runnable to test: a web URL, an API, a simulator/emulator/device, or a repo the app can be built from.
 - For iOS targets: macOS with Xcode command line tools (`xcrun`). For Android build-from-source: Gradle or `gradlew`.
@@ -169,7 +169,7 @@ Runs are resumable: if a session is interrupted, the orchestrator finds unfinish
 
 - **"The plugin's paths were not resolved"**: reload the plugin or start a new session.
 - **Preflight `FAIL` on secrets**: edit `~/exploratory-testing/secrets.env` yourself, then check with `check_secret.py check <config>`.
-- **"Missing dependency 'pyyaml'"**: run `pip install pyyaml jsonschema`.
+- **Missing Python packages** ("Missing dependency 'pyyaml'"): run `python3 scripts/check_deps.py` from the plugin folder and follow the commands it prints. Use the same `python3` your agent uses.
 - **Several environments, none chosen**: name one in your request, e.g. "on staging".
 - **Rules file error**: fix `rules-of-engagement.md` yourself; keep the three kind sections, the Allowed/Sandboxed/Forbidden lists, the Modifiers section and unique `R-NN` IDs.
 

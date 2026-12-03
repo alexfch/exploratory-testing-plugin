@@ -12,6 +12,7 @@ Interview the user, write the project's config file, and do not finish until the
 **Path check, before anything else.** Claude Code fills in this skill's paths with real absolute paths when it loads the skill. If you can still read the words CLAUDE_PROJECT_DIR, CLAUDE_PLUGIN_ROOT or CLAUDE_SKILL_DIR inside a path or command anywhere in this skill (other than in this paragraph), the filling-in did not happen. Stop. Do not run any command and do not guess a path. Tell the user: "The plugin's paths were not resolved, so I can't continue safely. Please reload the plugin or start a new session."
 
 - Config file: `${CLAUDE_PROJECT_DIR}/exploratory-testing/config.yaml`
+- Packages check: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_deps.py"`
 - Validator: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate_config.py" <config>`
 - Secrets: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_secret.py" {check|template} <config>`
 - Rules check: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_roe.py" --config <config>`
@@ -26,6 +27,13 @@ Interview the user, write the project's config file, and do not finish until the
 6. If you cannot ask the user questions (scheduled or headless run), stop and say setup is needed. Do not guess.
 7. If the session is not inside a project folder, ask which folder is the project root and use `<that folder>/exploratory-testing/config.yaml`.
 8. `exploratory-testing/rules-of-engagement.md` is the user's file. Never edit it. If `check_roe.py` reports an error in it, show the error and let the user decide how to fix it.
+
+## Before Step 0: Check the Python packages
+
+Run `check_deps.py` before anything else, before any question to the user.
+- Exit 0: continue.
+- Exit 2: stop. Show its output as it is, so the user gets the exact commands. Never install anything yourself. Ask them to run setup again afterwards.
+- Cannot start (for example "command not found"): stop and say Python 3, available as `python3`, is required.
 
 ## Step 0: Create or update?
 
