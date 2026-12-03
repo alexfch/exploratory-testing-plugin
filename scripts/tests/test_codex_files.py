@@ -15,6 +15,16 @@ class CodexFilesTest(unittest.TestCase):
         for key in ("name", "version", "description", "author"):
             self.assertEqual(claude[key], codex[key], key)
 
+    def test_interface_is_complete(self):
+        interface = load(".codex-plugin/plugin.json")["interface"]
+        for key in ("displayName", "shortDescription", "longDescription", "developerName", "category"):
+            self.assertTrue(interface[key].strip(), key)
+        for key in ("displayName", "shortDescription"):
+            self.assertLessEqual(len(interface[key]), 30, key)
+        self.assertIsInstance(interface["capabilities"], list)
+        for key in ("composerIcon", "logo"):
+            self.assertTrue((ROOT / interface[key]).is_file(), key)
+
     def test_mcp_servers_agree(self):
         claude, codex = load(".mcp.json")["mcpServers"], load(".mcp.codex.json")["mcpServers"]
         self.assertEqual(claude.keys(), codex.keys())

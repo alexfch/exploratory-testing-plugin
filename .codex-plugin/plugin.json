@@ -9,7 +9,16 @@
   "mcpServers": "./.mcp.codex.json",
   "interface": {
     "displayName": "Exploratory Testing",
-    "shortDescription": "Tests applications following exploratory testing approach",
-    "developerName": "Oleksandr Bolzhelarskyi"
+    "shortDescription": "Hands-on exploratory testing",
+    "longDescription": "Runs a multi-agent exploratory testing engagement on a web, mobile or API-backed product: it learns the product, plans test charters, executes them hands-on and logs bugs as plain files. For developers and testers who have a runnable app or a repo to build it from. Limitations: work in progress, the reporting phase is not implemented yet, and API credentials are not supported.",
+    "developerName": "Oleksandr Bolzhelarskyi",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Plan test charters",
+      "Run exploratory test sessions",
+      "Log bugs"
+    ],
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
   }
 }
